@@ -1,2 +1,2 @@
-# Bevest
-Project to test Bevy
+# bevest
+Project to test bevy
