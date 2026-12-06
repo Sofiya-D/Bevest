@@ -11,7 +11,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
-      - run: cargo install wasm-pack # contains wasm-bindgen
+      - run: cargo install wasm-bindgen
       - run: cargo build --release --example 2d_viewport_to_world --target wasm32-unknown-unknown
       - run: wasm-bindgen --out-name wasm_example --out-dir public/ --target web target/wasm32-unknown-unknown/release/examples/2d_viewport_to_world.wasm
       # - run: cp -r pkg/* public/
