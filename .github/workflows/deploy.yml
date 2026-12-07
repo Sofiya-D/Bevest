@@ -20,12 +20,22 @@ jobs:
       - name: Install wasm-bindgen
         run: cargo install wasm-bindgen-cli # contains wasm-bindgen
       - name: cargo build to wasm
-        run: cargo build --release --example 2d_viewport_to_world --target wasm32-unknown-unknown 
+        run: cargo build --profile wasm-release --example 2d_viewport_to_world --target wasm32-unknown-unknown 
       # TODO : replace `--example 2d_viewport_to_world` once we have something going on in main
-      # TODO : replace `--release` with `--profile wasm-release`
       - name : wasm bindgen
-        run: wasm-bindgen --out-name wasm_example --out-dir public/ --target web target/wasm32-unknown-unknown/release/examples/2d_viewport_to_world.wasm
-      # - run: cp -r pkg/* public/
+        run: |
+          set -e
+          wasm-bindgen --out-name wasm_example --out-dir public/ --target web target/wasm32-unknown-unknown/release/examples/2d_viewport_to_world.wasm
+          echo "wasm-bindgen succeeded — public/ contents:"
+          ls -la public/
+      - name: Inspect workspace
+        run: |
+          pwd
+          ls -la
+          echo "--- public ---"
+          ls -la public 2>/dev/null || echo "no public/"
+          echo "--- wasm files ---"
+          find . -name '*.wasm' -not -path './node_modules/*'
       - uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
