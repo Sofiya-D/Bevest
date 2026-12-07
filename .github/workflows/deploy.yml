@@ -19,12 +19,12 @@ jobs:
           targets: wasm32-unknown-unknown
       - name: Install wasm-bindgen
         run: cargo install wasm-bindgen-cli # contains wasm-bindgen
-      - run: cargo build --release --example 2d_viewport_to_world --target wasm32-unknown-unknown 
+      - name: cargo build to wasm
+        run: cargo build --release --example 2d_viewport_to_world --target wasm32-unknown-unknown 
       # TODO : replace `--example 2d_viewport_to_world` once we have something going on in main
       # TODO : replace `--release` with `--profile wasm-release`
-      - run: wasm-bindgen --out-name wasm_example \
-             --out-dir public/ \
-             --target web target/wasm32-unknown-unknown/release/example/2d_viewport_to_world.wasm
+      - name : wasm bindgen
+        run: wasm-bindgen --out-name wasm_example --out-dir public/ --target web target/wasm32-unknown-unknown/release/example/2d_viewport_to_world.wasm
       # - run: cp -r pkg/* public/
       - uses: peaceiris/actions-gh-pages@v3
         with:
