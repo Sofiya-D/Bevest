@@ -24,7 +24,7 @@ jobs:
       # TODO : replace `--release` with `--profile wasm-release`
       - run: wasm-bindgen --out-name wasm_example \
              --out-dir public/ \
-             --target web target/wasm32-unknown-unknown/release/examole/2d_viewport_to_world.wasm
+             --target web target/wasm32-unknown-unknown/release/example/2d_viewport_to_world.wasm
       # - run: cp -r pkg/* public/
       - uses: peaceiris/actions-gh-pages@v3
         with:
