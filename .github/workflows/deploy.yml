@@ -20,14 +20,15 @@ jobs:
       - name: Install wasm-bindgen
         run: cargo install wasm-bindgen-cli
       - name: cargo build to wasm
-        run: cargo build --profile wasm-release --example 2d_viewport_to_world --target wasm32-unknown-unknown 
-      # TODO : replace `--example 2d_viewport_to_world` once we have something going on in main
-      - name : wasm bindgen
+        run: cargo build --profile wasm-release --target wasm32-unknown-unknown 
+      - name: wasm bindgen
         run: |
           set -e
-          wasm-bindgen --out-name wasm_example --out-dir public/ --target web target/wasm32-unknown-unknown/wasm-release/examples/2d_viewport_to_world.wasm
+          wasm-bindgen --out-name bevest --out-dir public/ --target web target/wasm32-unknown-unknown/wasm-release/bevest.wasm
           echo "wasm-bindgen succeeded — public/ contents:"
           ls -la public/
+      - name: copy assets to public/
+        run: cp -r assets public/ 
       - name: Inspect workspace
         run: |
           pwd
