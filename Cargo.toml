@@ -4,8 +4,10 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+# Official Bevy, for simplicity
+bevy = "0.20.1"
 # My own fork of the bevy engine, for customization/testing/exploration purposes
-bevy = { git = "https://github.com/Sofiya-D/bevy.git", features = ["dynamic_linking"] }
+# Bevy = { git = "https://github.com/Sofiya-D/bevy.git", features = ["dynamic_linking"] }
 
 # Enable a small amount of optimization in the dev profile.
 [profile.dev]
