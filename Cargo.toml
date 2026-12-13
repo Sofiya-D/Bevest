@@ -6,6 +6,7 @@ edition = "2024"
 [dependencies]
 # Official Bevy, for simplicity
 bevy = "0.20.1"
+bevy-inspector-egui = "0.38.0"
 # My own fork of the bevy engine, for customization/testing/exploration purposes
 # Bevy = { git = "https://github.com/Sofiya-D/bevy.git", features = ["dynamic_linking"] }
 

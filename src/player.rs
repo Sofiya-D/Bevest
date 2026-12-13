@@ -3,7 +3,7 @@ use bevy::{prelude::*};
 use std::ops::Mul;
 
 // global variables //
-static DEBUG : bool = true;
+static DEBUG : bool = false;
 static MODEL_PATH : &str = "models/animated/Player.glb";
 
 
